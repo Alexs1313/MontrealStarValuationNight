@@ -6,6 +6,7 @@ import {
   ImageBackground,
   StyleSheet,
   ScrollView,
+  Platform,
 } from 'react-native';
 
 const MontrealStarLoader = () => {
@@ -78,10 +79,17 @@ const MontrealStarLoader = () => {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.montrealcnt}>
-          <Image
-            source={require('../../assets/images/montrealldr.png')}
-            style={{ width: 218, height: 303 }}
-          />
+          {Platform.OS === 'ios' ? (
+            <Image
+              source={require('../../assets/images/montrealldr.png')}
+              style={{ width: 218, height: 303 }}
+            />
+          ) : (
+            <Image
+              source={require('../../assets/images/andric.png')}
+              style={{ width: 218, height: 260, borderRadius: 22 }}
+            />
+          )}
         </View>
 
         <View style={styles.montrealwrpr}>

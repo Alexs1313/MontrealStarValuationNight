@@ -1,6 +1,7 @@
 import {
   Image,
   ImageBackground,
+  Linking,
   Platform,
   Pressable,
   ScrollView,
@@ -152,14 +153,22 @@ const MontrealStarSetup = () => {
                 </Pressable>
               </View>
 
-              <View style={styles.montrstarbtnswrp}>
-                <Text style={styles.montrstartxt}>Share App</Text>
-                <Pressable>
-                  <Image
-                    source={require('../../assets/images/montrealshr.png')}
-                  />
-                </Pressable>
-              </View>
+              {Platform.OS === 'ios' && (
+                <View style={styles.montrstarbtnswrp}>
+                  <Text style={styles.montrstartxt}>Share App</Text>
+                  <Pressable
+                    onPress={() =>
+                      Linking.openURL(
+                        'https://apps.apple.com/us/app/montreal-star-valuation-night/id6753670016',
+                      )
+                    }
+                  >
+                    <Image
+                      source={require('../../assets/images/montrealshr.png')}
+                    />
+                  </Pressable>
+                </View>
+              )}
             </ScrollView>
           </View>
         </ImageBackground>

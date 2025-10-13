@@ -10,6 +10,7 @@ import {
   Modal as MontrealStarModal,
   Vibration,
   Platform,
+  ScrollView,
 } from 'react-native';
 import MontrealStarBackground from '../MontrealStarComponents/MontrealStarBackground';
 import MontrealStarMainBtn from '../MontrealStarComponents/MontrealStarMainBtn';
@@ -74,7 +75,7 @@ export default function MontrealCompanyGameplay() {
             style={{
               width: 362,
               height: 223,
-              padding: 30,
+              padding: 20,
               paddingHorizontal: 30,
               alignItems: 'center',
               justifyContent: 'center',
@@ -87,7 +88,7 @@ export default function MontrealCompanyGameplay() {
               Current progress will be lost.
             </MontrealStarText>
             <MontrealStarView
-              style={{ flexDirection: 'row', gap: 18, marginTop: 18 }}
+              style={{ flexDirection: 'row', gap: 18, marginTop: 10 }}
             >
               <MontrealStarMainBtn
                 selectedPropImg={require('../../assets/images/montrealoptwr.png')}
@@ -119,15 +120,15 @@ export default function MontrealCompanyGameplay() {
           style={{
             width: 334,
             height: 348,
-            padding: 48,
-            paddingHorizontal: 40,
+            padding: 20,
+            paddingHorizontal: 10,
           }}
         >
           <MontrealStarText style={montrealStarStyles.sanremowlcttl}>
             Welcome to Team Play-grab your friends!
           </MontrealStarText>
           <MontrealStarText
-            style={[montrealStarStyles.sanremowlcsbttl, { marginBottom: 20 }]}
+            style={[montrealStarStyles.sanremowlcsbttl, { marginBottom: 10 }]}
           >
             Guess real auction prices by choosing a band. Earn points for
             accuracy and race your friends to the top.
@@ -173,8 +174,8 @@ export default function MontrealCompanyGameplay() {
           style={{
             width: 334,
             height: 348,
-            padding: 48,
-            paddingHorizontal: 40,
+            padding: 20,
+            paddingHorizontal: 10,
           }}
         >
           <MontrealStarText style={montrealStarStyles.sanremowlcttl}>
@@ -316,55 +317,57 @@ export default function MontrealCompanyGameplay() {
           style={{
             width: 346,
             height: 562,
-            padding: 40,
-            paddingHorizontal: 33,
+            padding: 20,
+            paddingHorizontal: 20,
             marginBottom: 20,
           }}
         >
-          <MontrealStarText
-            style={[montrealStarStyles.sanremowlcttl, { marginBottom: 10 }]}
-          >
-            Fill up the Player’s names
-          </MontrealStarText>
-          <MontrealStarText
-            style={[montrealStarStyles.sanremowlcttlitl, { marginBottom: 9 }]}
-          >
-            Names must be at least 3 characters and unique.
-          </MontrealStarText>
-          {montrealStarNames.map((name, idx) => (
-            <React.Fragment key={idx}>
-              <MontrealStarText
-                style={[
-                  montrealStarStyles.sanremowlcsbttl,
-                  { marginBottom: 9, marginTop: 9 },
-                ]}
-              >
-                Player {idx + 1}
-              </MontrealStarText>
-              <MontrealStarTextInput
-                key={idx}
-                style={[
-                  montrealStarStyles.input,
-                  montrealStarNamesErrors[idx] && { borderColor: 'red' },
-                ]}
-                value={name}
-                maxLength={15}
-                placeholder={`Type here...`}
-                placeholderTextColor={'#161616'}
-                onChangeText={text => {
-                  let newNames = [...montrealStarNames];
-                  newNames[idx] = text;
-                  setMontrealStarNames(newNames);
-                }}
-              />
-            </React.Fragment>
-          ))}
+          <ScrollView showsVerticalScrollIndicator={false}>
+            <MontrealStarText
+              style={[montrealStarStyles.sanremowlcttl, { marginBottom: 5 }]}
+            >
+              Fill up the Player’s names
+            </MontrealStarText>
+            <MontrealStarText
+              style={[montrealStarStyles.sanremowlcttlitl, { marginBottom: 5 }]}
+            >
+              Names must be at least 3 characters and unique.
+            </MontrealStarText>
+            {montrealStarNames.map((name, idx) => (
+              <React.Fragment key={idx}>
+                <MontrealStarText
+                  style={[
+                    montrealStarStyles.sanremowlcsbttl,
+                    { marginBottom: 9, marginTop: 9 },
+                  ]}
+                >
+                  Player {idx + 1}
+                </MontrealStarText>
+                <MontrealStarTextInput
+                  key={idx}
+                  style={[
+                    montrealStarStyles.input,
+                    montrealStarNamesErrors[idx] && { borderColor: 'red' },
+                  ]}
+                  value={name}
+                  maxLength={15}
+                  placeholder={`Type here...`}
+                  placeholderTextColor={'#161616'}
+                  onChangeText={text => {
+                    let newNames = [...montrealStarNames];
+                    newNames[idx] = text;
+                    setMontrealStarNames(newNames);
+                  }}
+                />
+              </React.Fragment>
+            ))}
+          </ScrollView>
         </MontrealStarImageBackground>
         <MontrealStarView
           style={{
             flexDirection: 'row',
             gap: 20,
-            marginTop: 20,
+            marginTop: 10,
             justifyContent: 'center',
           }}
         >
@@ -439,18 +442,18 @@ export default function MontrealCompanyGameplay() {
           style={{
             width: 346,
             height: 562,
-            padding: 20,
-            paddingHorizontal: 33,
+            padding: 15,
+            paddingHorizontal: 13,
             marginBottom: 20,
           }}
         >
           <MontrealStarText
-            style={[montrealStarStyles.sanremowlcttl, { marginBottom: 10 }]}
+            style={[montrealStarStyles.sanremowlcttl, { marginBottom: 6 }]}
           >
             Round {montrealStarCurrentRound}
           </MontrealStarText>
           <MontrealStarText
-            style={[montrealStarStyles.sanremowlcttlitl, { marginBottom: 9 }]}
+            style={[montrealStarStyles.sanremowlcttlitl, { marginBottom: 5 }]}
           >
             {montrealStarQ.montrealStarQuestion}
           </MontrealStarText>
@@ -460,7 +463,7 @@ export default function MontrealCompanyGameplay() {
               borderRadius: 12,
               alignSelf: 'center',
               marginTop: 10,
-              marginBottom: 30,
+              marginBottom: 20,
               width: 170,
               height: 170,
             }}
@@ -469,7 +472,7 @@ export default function MontrealCompanyGameplay() {
             <MontrealStarText
               style={[
                 montrealStarStyles.sanremofacttxt,
-                { marginBottom: 21, minHeight: 40 },
+                { marginBottom: 10, minHeight: 40 },
               ]}
             >
               {montrealStarQ.montrealStarFact}
@@ -666,7 +669,7 @@ export default function MontrealCompanyGameplay() {
             The Game is Over!
           </MontrealStarText>
           <MontrealStarText
-            style={[montrealStarStyles.sanremorestxt, { marginBottom: 10 }]}
+            style={[montrealStarStyles.sanremorestxt, { marginBottom: 8 }]}
           >
             Final leaderboard
           </MontrealStarText>
@@ -721,21 +724,21 @@ const montrealStarStyles = MontrealStarStyleSheet.create({
   },
   sanremowlcttl: {
     color: '#161616',
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '800',
-    marginBottom: 35,
+    marginBottom: 10,
     textAlign: 'center',
   },
   sanremowlcsbttl: {
     color: '#161616',
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '400',
     lineHeight: 18,
     textAlign: 'center',
   },
   sanremowlcttlitl: {
     color: '#161616',
-    fontSize: 18,
+    fontSize: 15,
     fontWeight: '400',
     lineHeight: 18,
     textAlign: 'center',
@@ -773,7 +776,7 @@ const montrealStarStyles = MontrealStarStyleSheet.create({
     paddingVertical: 3,
     width: '100%',
     fontSize: 16,
-    marginBottom: 5,
+    marginBottom: 3,
     backgroundColor: '#D9D9D9',
     paddingHorizontal: 14,
     color: '#161616',
@@ -793,7 +796,7 @@ const montrealStarStyles = MontrealStarStyleSheet.create({
   },
   resultsCell: {
     color: '#161616',
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '400',
     lineHeight: 18,
     fontStyle: 'italic',
@@ -813,15 +816,16 @@ const montrealStarStyles = MontrealStarStyleSheet.create({
   },
   modalText: {
     color: '#161616',
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '800',
     textAlign: 'center',
   },
   modalTextSbt: {
     color: '#161616',
-    fontSize: 20,
+    fontSize: 16,
     fontWeight: '500',
     fontStyle: 'italic',
-    marginTop: 12,
+    marginTop: 8,
+    textAlign: 'center',
   },
 });

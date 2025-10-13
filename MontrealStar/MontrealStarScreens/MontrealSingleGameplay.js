@@ -30,10 +30,7 @@ export default function MontrealStarSinglePlayer() {
   const [montrealStarModalVisible, setMontrealStarModalVisible] =
     useState(false);
   const montrealStarNav = useMontrealStarNavigation();
-  const {
-    isEnabledMontrealStarNotifications,
-    isEnabledMontrealStarVibrations,
-  } = useMontrealStarStore();
+  const { isEnabledMontrealStarVibrations } = useMontrealStarStore();
 
   const montrealStarQ = montrealStarQuestions[montrealStarCurrentQuestion];
 
@@ -140,18 +137,18 @@ export default function MontrealStarSinglePlayer() {
           style={{
             width: 346,
             height: 562,
-            padding: 20,
-            paddingHorizontal: 33,
+            padding: 10,
+            paddingHorizontal: 14,
             marginBottom: 20,
           }}
         >
           <MontrealStarText
-            style={[montrealStarStyles.sanremowlcttl, { marginBottom: 10 }]}
+            style={[montrealStarStyles.sanremowlcttl, { marginBottom: 8 }]}
           >
             Round 1
           </MontrealStarText>
           <MontrealStarText
-            style={[montrealStarStyles.sanremowlcttlitl, { marginBottom: 9 }]}
+            style={[montrealStarStyles.sanremowlcttlitl, { marginBottom: 6 }]}
           >
             {montrealStarQ.montrealStarQuestion}
           </MontrealStarText>
@@ -170,7 +167,7 @@ export default function MontrealStarSinglePlayer() {
             <MontrealStarText
               style={[
                 montrealStarStyles.sanremofacttxt,
-                { marginBottom: 21, minHeight: 40 },
+                { marginBottom: 10, minHeight: 40 },
               ]}
             >
               {montrealStarQ.montrealStarFact}
@@ -179,7 +176,7 @@ export default function MontrealStarSinglePlayer() {
             <MontrealStarText
               style={[
                 montrealStarStyles.sanremowlcttlitl,
-                { marginBottom: 21, minHeight: 40 },
+                { marginBottom: 10, minHeight: 40 },
               ]}
             >
               Choose the correct price band!
@@ -321,8 +318,8 @@ export default function MontrealStarSinglePlayer() {
           style={{
             width: 362,
             height: 223,
-            padding: 30,
-            paddingHorizontal: 30,
+            padding: 12,
+            paddingHorizontal: 10,
             marginBottom: 20,
           }}
         >
@@ -332,7 +329,7 @@ export default function MontrealStarSinglePlayer() {
               width: 280,
               height: 280,
               position: 'absolute',
-              top: -150,
+              top: -100,
               left: 35,
             }}
           />
@@ -341,7 +338,7 @@ export default function MontrealStarSinglePlayer() {
           </MontrealStarText>
           <MontrealStarText
             style={{
-              fontSize: 20,
+              fontSize: 18,
               fontWeight: '600',
               textAlign: 'center',
             }}
@@ -350,8 +347,8 @@ export default function MontrealStarSinglePlayer() {
           </MontrealStarText>
           <MontrealStarText
             style={{
-              marginTop: 20,
-              fontSize: 20,
+              marginTop: 17,
+              fontSize: 17,
               fontWeight: '600',
               textAlign: 'center',
             }}
@@ -408,7 +405,7 @@ const montrealStarStyles = MontrealStarStyleSheet.create({
   },
   sanremowlcttlitl: {
     color: '#161616',
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '400',
     lineHeight: 18,
     textAlign: 'center',
@@ -457,15 +454,16 @@ const montrealStarStyles = MontrealStarStyleSheet.create({
   },
   modalText: {
     color: '#161616',
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '800',
     textAlign: 'center',
   },
   modalTextSbt: {
     color: '#161616',
-    fontSize: 20,
+    fontSize: 16,
     fontWeight: '500',
     fontStyle: 'italic',
-    marginTop: 12,
+    marginTop: 8,
+    textAlign: 'center',
   },
 });
